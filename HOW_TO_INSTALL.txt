@@ -1,0 +1,12 @@
+ANNUAL PLAN PLANNER: INSTALL ON ANDROID
+
+1. Put all the files in this folder on a free web host (one time only).
+   Easy options: Netlify Drop (app.netlify.com/drop), GitHub Pages or Cloudflare Pages.
+   Keep the files together: index.html, manifest.webmanifest, sw.js, icon-192.png, icon-512.png.
+2. On your Android phone, open the web address in Chrome.
+3. Tap the menu (three dots), then Install app (or Add to Home screen).
+4. Open it from your home screen. After the first load it works offline.
+
+Your plans are saved on the phone itself. To move plans from another version, use Backup, copy the text, then Restore in the app.
+
+OPTIONAL: for a real APK or Play Store file, paste your web address into pwabuilder.com and choose Android.

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#14326e">
+<link rel="icon" href="icon-192.png">
+<title>Annual Plan Planner</title>
+<meta name="claude:search" content="A fill-in annual plan planner and progress tracker with a list of plans. Create, import, duplicate and share plans; enter objectives, a weekly schedule for three trimesters, budget and income tables with actual figures, an automatic summary and a year-end evaluation. Saves in your browser, prints, and downloads as a PDF booklet. Similar to a yearly goal planner or personal budget tracker.">
+<style>
+:root{--navy:#14326e;--green:#1e6e50;--gold:#f0b41e;--lt:#dce8fa;--bg:#fff;--tx:#14213d;--bd:#9fb3d9;--inp:#fff;--mut:#53627f;--hd:#14326e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--navy:#24478f;--green:#27805e;--lt:#1c2a52;--bg:#0f1730;--tx:#e8eefc;--bd:#3b4e82;--inp:#15203d;--mut:#9fb0d6}}
+:root[data-theme="dark"]{--navy:#24478f;--green:#27805e;--lt:#1c2a52;--bg:#0f1730;--tx:#e8eefc;--bd:#3b4e82;--inp:#15203d;--mut:#9fb0d6}
+html{height:100%;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.hd{background:var(--navy);color:#fff;padding:14px 16px;border-bottom:5px solid var(--gold);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.hd p{margin:2px 0 0;font-style:italic;opacity:.9}
+.hr{display:flex;align-items:center;gap:10px}
+h1{margin:0;font:700 22px/1.2 Georgia,"Times New Roman",serif}
+#yr{width:3.3em;font:inherit;color:#fff;background:transparent;border:0;border-bottom:2px dashed #ffffff88;padding:0}
+button{font:inherit;color:inherit;cursor:pointer}
+.hd button{background:#ffffff22;color:#fff;border:1px solid #ffffff66;border-radius:8px;padding:8px 12px}
+.tabs{display:flex;overflow-x:auto;gap:6px;padding:8px 12px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;border-bottom:1px solid var(--bd)}
+.tab{flex:none;padding:8px 14px;border-radius:20px;border:1px solid var(--bd);background:var(--lt)}
+.tab.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.b{padding:7px 12px;border:1px solid var(--bd);border-radius:8px;background:var(--lt)}
+main{max-width:760px;margin:0 auto;padding:4px 14px 60px}
+h2{display:inline-block;background:var(--navy);color:#fff;border-radius:8px;padding:6px 16px;margin:22px 0 6px;font:700 17px Georgia,serif}
+h3{margin:18px 0 4px;font-size:16px}
+label{display:block;font-weight:600;margin:12px 0 4px;font-size:14px}
+input,textarea{width:100%;box-sizing:border-box;padding:8px;border:1px solid var(--bd);border-radius:6px;background:var(--inp);color:inherit;font:inherit}
+textarea{min-height:66px;field-sizing:content;resize:vertical}
+.r{display:inline-flex;align-items:center;gap:6px;font-weight:400;margin:6px 14px 6px 0}
+.r input,.wk input[type=checkbox]{width:auto}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hint,.dec{color:var(--mut);font-size:13px;margin:4px 0}
+.panel,.tri{display:none}.panel.on,.tri.on{display:block}
+.mc{border:1px solid var(--bd);border-radius:10px;padding:0 12px 12px;margin:10px 0;overflow:hidden}
+.mc b{display:block;margin:0 -12px 6px;padding:5px 12px;background:var(--lt)}
+.wk{display:flex;align-items:center;gap:8px;font-weight:400;margin:5px 0}
+.wk input[type=checkbox]{width:22px;height:22px;flex:none}
+.wk span{flex:none;width:24px;color:var(--mut)}
+.pb{height:8px;background:var(--lt);border-radius:4px}.pb i{display:block;height:100%;width:0;background:var(--green);border-radius:4px}
+.so{margin:2px 0 8px;color:var(--mut);font-style:italic}
+.sel{display:flex;gap:6px;margin:10px 0}
+.mt{margin:14px 0}
+.mh{color:#fff;font-weight:700;padding:6px 10px;border-radius:8px 8px 0 0;background:var(--navy)}.mt.g .mh{background:var(--green)}
+.sc{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{border:1px solid var(--bd);padding:3px;text-align:left}
+th{background:var(--lt);font-size:13px}
+td input{border:0;padding:6px;background:transparent}
+td.am,.tt td{text-align:right;font-weight:600;white-space:nowrap}
+.tt{background:var(--lt)}
+.ad{margin-top:6px;border:1px dashed var(--bd);background:none;border-radius:6px;padding:6px 10px}
+#sum table{min-width:480px}#sum td:not(:first-child){text-align:right}
+.ev{background:color-mix(in srgb,var(--c) 14%,var(--bg));border:2px solid var(--c);border-radius:12px;padding:2px 12px 12px;margin:12px 0}
+.ev small{font-weight:400}
+.pc{border:1px solid var(--bd);border-radius:12px;padding:12px;margin:10px 0}.pc.cur{border:2px solid var(--green)}
+.pc h3{margin:0}.pc .bt{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.top{display:flex;gap:8px;margin:10px 0}
+.mo{position:fixed;inset:0;background:#000a;z-index:20;display:flex;align-items:center;justify-content:center;padding:16px}
+.mo[hidden],#ts[hidden],#im[hidden]{display:none}
+.bkc{background:var(--bg);padding:16px;border-radius:12px;max-width:560px;width:100%;max-height:90%;overflow:auto}
+.bkc textarea{min-height:140px;field-sizing:fixed}
+#ts{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;z-index:30;max-width:90%}
+@media print{
+.tabs,.noprint,.hd button,.mo,#ts,.hd svg{display:none!important}
+.panel,.tri{display:block!important}.panel{break-after:page}.panel.noprint{display:none!important}
+:root{--bg:#fff;--tx:#000;--inp:#fff}body{background:#fff;color:#000}
+input,textarea{border:0!important;border-bottom:1px solid #999!important;background:none!important;color:#000!important;border-radius:0}
+.hd,.ev,h2,.mh,th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header class="hd"><div><h1><input id="yr" data-k="year" aria-label="Year"> ANNUAL PLAN</h1><p>Plan Today… Achieve Tomorrow</p><p id="cn" style="font-style:normal;font-weight:700"></p></div>
+<div class="hr"><svg width="64" height="40" viewBox="0 0 64 40" aria-hidden="true"><circle cx="16" cy="20" r="14" fill="#fff"/><circle cx="16" cy="20" r="9" fill="#d93f3f"/><circle cx="16" cy="20" r="4" fill="#fff"/><rect x="38" y="24" width="6" height="12" fill="#6aa8f0"/><rect x="47" y="16" width="6" height="20" fill="#6aa8f0"/><rect x="56" y="6" width="6" height="30" fill="#6aa8f0"/></svg><button id="bkb">Backup</button></div></header>
+<nav class="tabs" id="tabs"></nav>
+<main id="main"></main>
+<div id="bk" class="mo" hidden><div class="bkc"><h3>Backup and restore</h3>
+<p class="hint">All your plans save automatically in this browser. To keep a copy or move to another device, copy the text below and store it. To restore, paste a saved copy and tap Restore.</p>
+<textarea id="bt" aria-label="Backup text"></textarea>
+<p class="row"><button class="b" id="rs">Restore</button><button class="b" id="cl">Clear everything</button></p>
+<p class="hint" id="bm"></p><button class="b" id="x">Close</button></div></div>
+<div id="sh" class="mo" hidden><div class="bkc"><h3>Share this plan</h3>
+<p class="hint">Send this text to someone. They open the Annual Plan Planner, tap Import a plan and paste it. Your own plan is not changed. To share the app itself, send people its web address.</p>
+<textarea id="st" readonly aria-label="Plan code"></textarea>
+<p class="row"><button class="b" id="cp">Copy</button><button class="b" id="sa">Share via apps</button></p>
+<p class="hint" id="sm"></p><button class="b" id="sx">Close</button></div></div>
+<div id="ts" hidden></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const MO=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const TR=[['Trimester 1','January – April'],['Trimester 2','May – August'],['Trimester 3','September – December']];
+const KN=[['bp','Budgeted Expenditure','Supplier',''],['ba','Actual Expenditure','Supplier','g'],['ip','Expected Income','Market',''],['ia','Actual Income','Market','g']];
+const er=()=>({i:'',q:'',u:'',s:''}),rows=()=>Array.from({length:10},er);
+const mk=()=>({year:'2027',plan:{spec:['','','']},sch:MO.map(()=>({w:['','','',''],d:[false,false,false,false],t:''})),tri:TR.map(()=>({bp:rows(),ba:rows(),ip:rows(),ia:rows()})),ev:{}});
+const norm=d=>{d=Object.assign(mk(),d);d.plan=Object.assign(mk().plan,d.plan);d.tri.forEach(t=>KN.forEach(([k])=>{while(t[k].length<10)t[k].push(er())}));return d};
+let DB=load(),S,cur=0,ct=0,tm,tt,armed,DL=null;
+function load(){try{let v=localStorage.getItem('annualPlans');if(v){v=JSON.parse(v);v.list=v.list.map(p=>({id:p.id,d:norm(p.d)}));if(v.list.length)return v}v=localStorage.getItem('annualPlan');if(v)return{cur:'a',list:[{id:'a',d:norm(JSON.parse(v))}]}}catch(e){}return{cur:'a',list:[{id:'a',d:mk()}]}}
+const sel=id=>{const p=DB.list.find(x=>x.id==id)||DB.list[0];DB.cur=p.id;S=p.d};sel(DB.cur);
+const flush=()=>{try{localStorage.setItem('annualPlans',JSON.stringify(DB))}catch(e){}};
+const save=()=>{clearTimeout(tm);tm=setTimeout(flush,300)};
+const newId=()=>'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+const toast=m=>{const t=$('#ts');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,4500)};
+const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+const pget=p=>p.split('.').reduce((o,k)=>o&&o[k],S);
+const pset=(p,v)=>{const a=p.split('.'),l=a.pop();a.reduce((o,k)=>o[k],S)[l]=v};
+const f=(p,t='text',ph='')=>`<input data-k="${p}" type="${t}" ${t=='number'?'inputmode="decimal" step="any"':''} value="${esc(pget(p))}" placeholder="${ph}">`;
+const ta=p=>`<textarea data-k="${p}">${esc(pget(p))}</textarea>`;
+const n=v=>Math.round(v).toLocaleString('en-US');
+const radios=(p,name,vals)=>vals.map(x=>`<label class="r"><input type="radio" name="${name}" data-k="${p}" value="${x}" ${pget(p)==x?'checked':''}> ${x}</label>`).join('');
+const sumK=(d,t,k)=>d.tri[t][k].reduce((a,r)=>a+(+r.q||0)*(+r.u||0),0);
+const wk=(d,t)=>{let p=0,q=0;for(let m=4*t;m<4*t+4;m++)d.sch[m].w.forEach((w,j)=>{if(w.trim()){p++;if(d.sch[m].d[j])q++}});return[q,p]};
+const pcOf=a=>a[1]?Math.round(100*a[0]/a[1]):0;
+const allWk=d=>[0,1,2].map(t=>wk(d,t)).reduce((a,x)=>[a[0]+x[0],a[1]+x[1]],[0,0]);
+const tots=d=>[0,1,2].map(t=>{const o={};KN.forEach(([k])=>o[k]=sumK(d,t,k));return o});
+const yrT=T=>{const o={};KN.forEach(([k])=>o[k]=T.reduce((a,x)=>a+x[k],0));return o};
+const SR=[['Budgeted expenditure',o=>o.bp],['Actual expenditure',o=>o.ba],['Budget − actual',o=>o.bp-o.ba],['Expected income',o=>o.ip],['Actual income',o=>o.ia],['Actual − expected income',o=>o.ia-o.ip],['Planned net (expected income − budget)',o=>o.ip-o.bp],['Actual net (income − expenditure)',o=>o.ia-o.ba]];
+const enc=d=>{const c=JSON.parse(JSON.stringify(d));c.tri.forEach(t=>KN.forEach(([k])=>t[k]=t[k].filter(r=>r.i||r.q||r.u||r.s)));return btoa(unescape(encodeURIComponent(JSON.stringify(c))))};
+const dec=s=>norm(JSON.parse(decodeURIComponent(escape(atob(s.trim())))));
+function P0(){return `<section class="panel noprint"><h2>My plans</h2><p class="hint">Each plan is saved separately. Open one to edit it.</p><div class="top"><button class="b" data-new="1">+ New plan</button><button class="b" data-imp="1">Import a plan</button></div>
+<div id="im" hidden><label>Paste the plan you received<textarea id="it"></textarea></label><p><button class="b" id="ib">Import</button></p><p class="hint" id="imm"></p></div><div id="pl"></div></section>`}
+function buildList(){$('#pl').innerHTML=DB.list.map(p=>{const d=p.d,pc=pcOf(allWk(d));return `<div class="pc${p.id==DB.cur?' cur':''}"><h3>${esc(d.plan.name||'Untitled plan')} (${esc(d.year)})</h3><div class="hint">${esc(d.plan.owner||'No owner yet')}, ${esc(d.plan.type||'type not set')}, ${pc}% of planned weeks done</div><div class="pb"><i style="width:${pc}%"></i></div><div class="bt"><button class="b" data-o="${p.id}">Open</button><button class="b" data-sh="${p.id}">Share</button><button class="b" data-pdf="${p.id}">PDF</button><button class="b" data-dup="${p.id}">Duplicate</button><button class="b" data-del="${p.id}">${armed==p.id?'Tap again to delete':'Delete'}</button></div></div>`}).join('')}
+function P1(){const p='plan.';return `<section class="panel"><h2>A. Plan identification</h2>
+<label>1. Name of plan owner${f(p+'owner')}</label>
+<label>2. Date of planning${f(p+'date','date')}</label>
+<label>3. Name of plan${f(p+'name')}</label>
+<label>4. Type of plan</label>${radios(p+'type','ty',['Single','Complementary','Mixed','Complex'])}
+<label>5. Reason for choosing this plan${ta(p+'reason')}</label>
+<label>6. Strategy for the choice${ta(p+'strategy')}</label>
+<h2>B. Objectives</h2>
+<label>7. General objective (annual target)${ta(p+'general')}</label>
+<h3>8. Specific objectives (one per trimester)</h3>
+${TR.map((t,i)=>`<label>${t[0]}: ${t[1]}${ta(p+'spec.'+i)}</label>`).join('')}
+<h2>Plan owner’s declaration</h2><p class="dec">I commit to implement this plan with dedication, good management and regular review.</p>
+<div class="row"><label>Signature${f(p+'sig')}</label><label>Date${f(p+'sd','date')}</label></div></section>`}
+function P2(){return `<section class="panel"><h2>Structured plan</h2><p class="hint">Write what you plan for each week. Tick a week when it is done and your progress updates.</p>`+
+TR.map((t,i)=>`<h3>${t[0]}: ${t[1]}</h3><p class="so" id="so${i}"></p><div class="pb"><i id="pb${i}"></i></div><small id="pp${i}"></small>`+
+[0,1,2,3].map(x=>{const m=i*4+x;return `<div class="mc"><b>${MO[m]}</b>`+[0,1,2,3].map(j=>`<label class="wk"><input type="checkbox" data-k="sch.${m}.d.${j}" ${S.sch[m].d[j]?'checked':''}><span>W${j+1}</span>${f(`sch.${m}.w.${j}`,'text','Planned activity')}</label>`).join('')+`<label>Month target${f(`sch.${m}.t`)}</label></div>`}).join('')).join('')+`</section>`}
+function tbl(t,[k,ti,lc,c]){return `<div class="mt ${c}"><div class="mh">${ti}</div><div class="sc"><table><tr><th>S/N<th>Item<th>Qty<th>Unit price<th>Amount<th>${lc}</tr>`+
+S.tri[t][k].map((r,i)=>{const b=`tri.${t}.${k}.${i}.`;return `<tr><td>${i+1}<td>${f(b+'i')}<td>${f(b+'q','number')}<td>${f(b+'u','number')}<td class="am" id="a-${t}-${k}-${i}"><td>${f(b+'s')}</tr>`}).join('')+
+`<tr class="tt"><td colspan="4">TOTAL<td id="tt-${t}-${k}"><td></tr></table></div><button class="ad noprint" data-add="${t}.${k}">+ Add row</button></div>`}
+function P3(){return `<section class="panel"><h2>Budget and income</h2><p class="hint">Amount is quantity × unit price. Fill the planned tables first, then record actual figures as the year goes.</p><div class="sel noprint">${TR.map((t,i)=>`<button class="tab" data-t="${i}">${t[0]}</button>`).join('')}</div><div id="money"></div></section>`}
+function buildMoney(){$('#money').innerHTML=TR.map((t,i)=>`<div class="tri${i==ct?' on':''}"><h3>${t[0]}: ${t[1]}</h3>${KN.map(k=>tbl(i,k)).join('')}</div>`).join('');selT()}
+const selT=()=>{$$('[data-t]').forEach(b=>b.classList.toggle('on',+b.dataset.t==ct));$$('.tri').forEach((x,i)=>x.classList.toggle('on',i==ct))};
+function P4(){return `<section class="panel"><h2>Full-year summary</h2><p class="hint">Calculated from your tables and ticked weeks. Positive differences mean under budget or above plan.</p><div class="sc" id="sum"></div><p class="noprint"><button class="b" data-pdf="cur">Download PDF</button></p></section>`}
+const EV=[['ach','A. Achievements','What was successfully accomplished?','#2e9b6b'],['fail','B. Failures','What was not achieved?','#e0735a'],['chal','C. Challenges','What hindered progress?','#8466c9'],['les','D. Lessons learned','What knowledge or experience was gained?','#2e9b6b'],['com','E. Comments','General remarks on the year’s performance.','#3f8ad6'],['rec','F. Recommendations','What improvements are needed for next year?','#e0993a'],['ack','G. Acknowledgements','Who or what contributed to the success?','#8466c9']];
+function P5(){return `<section class="panel"><h2>Annual plan evaluation</h2><p class="hint">Reflect… Learn… Improve</p>`+EV.map(e=>`<label class="ev" style="--c:${e[3]}">${e[1]}<br><small>${e[2]}</small>${ta('ev.'+e[0])}</label>`).join('')+
+`<div class="ev" style="--c:#2e9b6b"><label>H. Conclusion: overall assessment of the plan</label>${radios('ev.cn','cn',['Achieved','Partially achieved','Not achieved'])}<label>Explain${ta('ev.ex')}</label></div>
+<div class="row"><label>Plan owner’s signature${f('ev.sig')}</label><label>Date${f('ev.sd','date')}</label></div></section>`}
+function calc(){
+ $('#cn').textContent=S.plan.name||'Untitled plan';
+ [0,1,2].forEach(t=>KN.forEach(([k])=>{S.tri[t][k].forEach((r,i)=>{const a=(+r.q||0)*(+r.u||0),el=$(`#a-${t}-${k}-${i}`);if(el)el.textContent=a?n(a):''});const e=$(`#tt-${t}-${k}`);if(e)e.textContent=n(sumK(S,t,k))}));
+ [0,1,2].forEach(t=>{const a=wk(S,t),pc=pcOf(a),b=$('#pb'+t);if(b){b.style.width=pc+'%';$('#pp'+t).textContent=`${a[0]} of ${a[1]} planned weeks done (${pc}%)`;$('#so'+t).textContent=S.plan.spec[t]||'Set this trimester’s objective in the Plan tab.'}});
+ const sm=$('#sum');if(!sm)return;const T=tots(S),Y=yrT(T),pcs=a=>a[1]?`${a[0]}/${a[1]} (${pcOf(a)}%)`:'–';
+ sm.innerHTML=`<table><tr><th>UGX<th>Trim. 1<th>Trim. 2<th>Trim. 3<th>Year</tr>`+SR.map(([l,fn])=>`<tr><td>${l}`+T.map(o=>`<td>${n(fn(o))}`).join('')+`<td><b>${n(fn(Y))}</b></tr>`).join('')+`<tr><td>Weeks done`+[0,1,2].map(t=>`<td>${pcs(wk(S,t))}`).join('')+`<td><b>${pcs(allWk(S))}</b></tr></table>`}
+function setTab(i){cur=i;$$('.panel').forEach((p,j)=>p.classList.toggle('on',j==i));$$('#tabs [data-p]').forEach(b=>b.classList.toggle('on',+b.dataset.p==i));scrollTo(0,0)}
+function render(){
+ $('#tabs').innerHTML=['Plans','1 Plan','2 Schedule','3 Budget and income','4 Summary','5 Evaluation'].map((t,i)=>`<button class="tab" data-p="${i}">${t}</button>`).join('');
+ $('#main').innerHTML=P0()+P1()+P2()+P3()+P4()+P5();$('#yr').value=S.year;
+ buildList();buildMoney();setTab(cur);calc()}
+let jl;const lib=()=>jl||(jl=new Promise((ok,no)=>{const l=(u,c)=>{const s=document.createElement('script');s.src=u;s.onload=c;s.onerror=no;document.head.appendChild(s)};l('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',()=>l('https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js',ok))}));
+async function pdf(d){
+ if(!DL){toast('PDF download is not available in this view. Use Export → PDF at the top of the page.');return}
+ toast('Preparing PDF…');
+ try{await lib();const D=new window.jspdf.jsPDF({unit:'pt',format:'a4'}),N=[20,50,110],G=[30,110,80],W=595;
+ const A=s=>String(s==null?'':s).replace(/[–−]/g,'-').replace(/[’‘]/g,"'").replace(/[“”]/g,'"').replace(/…/g,'...').replace(/[^\x20-\x7e\xa0-\xff\n]/g,'?');
+ const bar=(t,s)=>{D.setFillColor(...N);D.rect(0,0,W,64,'F');D.setFillColor(240,180,30);D.rect(0,64,W,4,'F');D.setTextColor(255);D.setFont('helvetica','bold');D.setFontSize(19);D.text(A(t),W/2,29,{align:'center'});D.setFont('helvetica','normal');D.setFontSize(11);D.text(A(s),W/2,50,{align:'center'});D.setTextColor(0)};
+ const tb=(head,body,y,c,x)=>{D.autoTable(Object.assign({head:[head],body:body.map(r=>r.map(A)),startY:y,margin:{left:30,right:30},headStyles:{fillColor:c||N},styles:{fontSize:8.5,cellPadding:3,valign:'top'}},x||{}));return D.lastAutoTable.finalY+14};
+ const L={columnStyles:{0:{cellWidth:110,fontStyle:'bold'}}},p=d.plan;
+ bar(`${d.year} ANNUAL DEVELOPMENT PLAN`,'Plan Today... Achieve Tomorrow');
+ let y=tb(['Plan identification',''],[['Plan owner',p.owner],['Date of planning',p.date],['Name of plan',p.name],['Type of plan',p.type],['Reason',p.reason],['Strategy',p.strategy]],84,N,L);
+ tb(['Objectives',''],[['General objective',p.general]].concat(TR.map((t,i)=>[t[0]+' ('+t[1]+')',p.spec[i]])),y,N,L);
+ TR.forEach((t,i)=>{D.addPage();bar(`${d.year} ANNUAL PLAN`,`${t[0].toUpperCase()}  (${t[1]})`);
+  let y=tb(['Month','Weekly plan ([x] = done)','Month target'],[0,1,2,3].map(x=>{const m=i*4+x,s=d.sch[m];return[MO[m],s.w.map((w,j)=>w?(s.d[j]?'[x] ':'[ ] ')+'W'+(j+1)+' '+w:'').filter(Boolean).join('\n'),s.t]}),84,N,{columnStyles:{0:{cellWidth:60},2:{cellWidth:100}}});
+  KN.forEach(([k,ti,lc,c])=>{const r=d.tri[i][k].filter(x=>x.i||x.q||x.u||x.s);while(r.length<4)r.push(er());
+   const b=r.map((x,j)=>{const a=(+x.q||0)*(+x.u||0);return[j+1,x.i,x.q,x.u,a?n(a):'',x.s]});b.push(['','TOTAL','','',n(sumK(d,i,k)),'']);
+   y=tb(['S/N',ti,'Qty','Unit price','Amount',lc],b,y,c?G:N)})});
+ D.addPage();bar(`${d.year} ANNUAL PLAN`,'FULL-YEAR SUMMARY');
+ const T=tots(d),Z=allWk(d);
+ const y2=tb(['UGX','Trim. 1','Trim. 2','Trim. 3','Year'],SR.map(([l,fn])=>[l].concat(T.map(o=>n(fn(o))),n(fn(yrT(T))))),84);
+ tb(['Weeks done','Trim. 1','Trim. 2','Trim. 3','Year'],[['Planned weeks completed'].concat([0,1,2].map(t=>wk(d,t).join(' / ')),Z.join(' / '))],y2);
+ D.addPage();bar(`${d.year} ANNUAL PLAN EVALUATION`,'Reflect... Learn... Improve');
+ tb(['Section',''],EV.map(e=>[e[1],d.ev[e[0]]]).concat([['H. Conclusion',[d.ev.cn,d.ev.ex].filter(Boolean).join(' - ')],['Signature / date',[d.ev.sig,d.ev.sd].filter(Boolean).join('  ')]]),84,N,{columnStyles:{0:{cellWidth:120,fontStyle:'bold'}}});
+ await DL.save({filename:(A(p.name).trim()||'annual-plan').replace(/[^\w-]+/g,'_')+'.pdf',data:D.output('blob')});toast('PDF ready.')
+ }catch(e){toast(e&&e.code=='declined'?'Download cancelled.':'Could not make the PDF. Use Export → PDF at the top of the page.')}}
+document.addEventListener('input',e=>{const t=e.target,k=t.dataset.k;if(!k)return;pset(k,t.type=='checkbox'?t.checked:t.value);calc();save()});
+document.addEventListener('click',e=>{const d=e.target.dataset,P=id=>DB.list.find(x=>x.id==id);
+ if(d.p!=null)setTab(+d.p);
+ if(d.t!=null){ct=+d.t;selT()}
+ if(d.add){const[t,k]=d.add.split('.');S.tri[t][k].push(er());save();buildMoney();calc()}
+ if(d.new){const id=newId();DB.list.push({id,d:mk()});sel(id);flush();render();setTab(1)}
+ if(d.imp){$('#im').hidden=!$('#im').hidden}
+ if(d.o){sel(d.o);flush();render();setTab(1)}
+ if(d.dup){const p=P(d.dup),c=norm(JSON.parse(JSON.stringify(p.d)));c.plan.name=(c.plan.name||'Untitled plan')+' (copy)';const id=newId();DB.list.push({id,d:c});flush();buildList()}
+ if(d.del){if(armed==d.del){DB.list=DB.list.filter(x=>x.id!=d.del);if(!DB.list.length)DB.list.push({id:newId(),d:mk()});armed=null;sel(DB.cur);flush();render()}else{armed=d.del;buildList()}}else if(armed&&!e.target.closest('.bt')){armed=null;buildList()}
+ if(d.sh){const p=P(d.sh),t=`Annual plan: ${p.d.plan.name||'Untitled plan'}\nTo open it, go to the Annual Plan Planner, tap Import a plan and paste this whole message.\n\n${enc(p.d)}`;$('#st').value=t;$('#sm').textContent='';$('#sa').hidden=!navigator.share;$('#sh').hidden=false}
+ if(d.pdf)pdf(d.pdf=='cur'?S:P(d.pdf).d)});
+$('#sx').onclick=()=>$('#sh').hidden=true;
+$('#cp').onclick=()=>{const t=$('#st').value,m=s=>$('#sm').textContent=s,fb=()=>{$('#st').select();m('Press and hold the selected text to copy it.')};navigator.clipboard?navigator.clipboard.writeText(t).then(()=>m('Copied.'),fb):fb()};
+$('#sa').onclick=()=>{navigator.share({title:'Annual plan',text:$('#st').value}).catch(()=>{})};
+$('#main').addEventListener('click',e=>{if(e.target.id!='ib')return;try{const m=($('#it').value.match(/[A-Za-z0-9+\/=]{40,}/g)||[]).sort((a,b)=>b.length-a.length)[0],d=dec(m),id=newId();DB.list.push({id,d});sel(id);flush();render();setTab(1);toast('Plan imported.')}catch(x){$('#imm').textContent='That does not look like a plan. Paste the whole message you received.'}});
+const bk=$('#bk');
+$('#bkb').onclick=()=>{$('#bt').value=JSON.stringify(DB);$('#bm').textContent='';$('#cl').textContent='Clear everything';bk.hidden=false};
+$('#x').onclick=()=>bk.hidden=true;
+$('#rs').onclick=()=>{try{const v=JSON.parse($('#bt').value);DB=v.list?{cur:v.cur,list:v.list.map(p=>({id:p.id,d:norm(p.d)}))}:{cur:'a',list:[{id:'a',d:norm(v)}]};if(!DB.list.length)throw 0;sel(DB.cur);flush();render();$('#bm').textContent='Restored.'}catch(e){$('#bm').textContent='That text is not a valid backup. Paste the full copy you saved.'}};
+$('#cl').onclick=()=>{if($('#cl').textContent=='Clear everything'){$('#cl').textContent='Tap again to erase all plans';return}DB={cur:'a',list:[{id:'a',d:mk()}]};sel('a');flush();render();$('#bt').value=JSON.stringify(DB);$('#cl').textContent='Clear everything';$('#bm').textContent='All data cleared.'};
+(async()=>{try{DL=await claude.use('downloads')}catch(e){}if(!DL)DL={save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}}})();
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+render();
+</script>
+</body>
+</html>
