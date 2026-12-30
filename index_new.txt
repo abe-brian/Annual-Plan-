@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#14326e">
+<link rel="icon" href="icon-192.png">
+<title>Annual Plan Planner</title>
+<meta name="claude:search" content="A fill-in annual plan planner and progress tracker with a list of plans. Create, import, duplicate and share plans; enter objectives, a weekly schedule for three trimesters, budget and income tables with actual figures, an automatic summary and a year-end evaluation. Saves in your browser, prints, and downloads as a PDF booklet. Similar to a yearly goal planner or personal budget tracker.">
+<style>
+:root{--navy:#14326e;--green:#1e6e50;--gold:#f0b41e;--lt:#dce8fa;--bg:#fff;--tx:#14213d;--bd:#9fb3d9;--inp:#fff;--mut:#53627f;--hd:#14326e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--navy:#24478f;--green:#27805e;--lt:#1c2a52;--bg:#0f1730;--tx:#e8eefc;--bd:#3b4e82;--inp:#15203d;--mut:#9fb0d6}}
+:root[data-theme="dark"]{--navy:#24478f;--green:#27805e;--lt:#1c2a52;--bg:#0f1730;--tx:#e8eefc;--bd:#3b4e82;--inp:#15203d;--mut:#9fb0d6}
+html{height:100%;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.hd{background:var(--navy);color:#fff;padding:14px 16px;border-bottom:5px solid var(--gold);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.hd p{margin:2px 0 0;font-style:italic;opacity:.9}
+.hr{display:flex;align-items:center;gap:10px}
+h1{margin:0;font:700 22px/1.2 Georgia,"Times New Roman",serif}
+#yr{width:3.3em;font:inherit;color:#fff;background:transparent;border:0;border-bottom:2px dashed #ffffff88;padding:0}
+button{font:inherit;color:inherit;cursor:pointer}
+.hd button{background:#ffffff22;color:#fff;border:1px solid #ffffff66;border-radius:8px;padding:8px 12px}
+.tabs{display:flex;overflow-x:auto;gap:6px;padding:8px 12px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;border-bottom:1px solid var(--bd)}
+.tab{flex:none;padding:8px 14px;border-radius:20px;border:1px solid var(--bd);background:var(--lt)}
+.tab.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.b{padding:7px 12px;border:1px solid var(--bd);border-radius:8px;background:var(--lt)}
+main{max-width:760px;margin:0 auto;padding:4px 14px 60px}
+h2{display:inline-block;background:var(--navy);color:#fff;border-radius:8px;padding:6px 16px;margin:22px 0 6px;font:700 17px Georgia,serif}
+h3{margin:18px 0 4px;font-size:16px}
+label{display:block;font-weight:600;margin:12px 0 4px;font-size:14px}
+input,textarea{width:100%;box-sizing:border-box;padding:8px;border:1px solid var(--bd);border-radius:6px;background:var(--inp);color:inherit;font:inherit}
+textarea{min-height:66px;field-sizing:content;resize:vertical}
+.r{display:inline-flex;align-items:center;gap:6px;font-weight:400;margin:6px 14px 6px 0}
+.r input,.wk input[type=checkbox]{width:auto}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hint,.dec{color:var(--mut);font-size:13px;margin:4px 0}
+.panel,.tri{display:none}.panel.on,.tri.on{display:block}
+.mc{border:1px solid var(--bd);border-radius:10px;padding:0 12px 12px;margin:10px 0;overflow:hidden}
+.mc b{display:block;margin:0 -12px 6px;padding:5px 12px;background:var(--lt)}
+.wk{display:flex;align-items:center;gap:8px;font-weight:400;margin:5px 0}
+.wk input[type=checkbox]{width:22px;height:22px;flex:none}
+.wk span{flex:none;width:24px;color:var(--mut)}
+.pb{height:8px;background:var(--lt);border-radius:4px}.pb i{display:block;height:100%;width:0;background:var(--green);border-radius:4px}
+.so{margin:2px 0 8px;color:var(--mut);font-style:italic}
+.sel{display:flex;gap:6px;margin:10px 0}
+.mt{margin:14px 0}
+.mh{color:#fff;font-weight:700;padding:6px 10px;border-radius:8px 8px 0 0;background:var(--navy)}.mt.g .mh{background:var(--green)}
+.sc{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{border:1px solid var(--bd);padding:3px;text-align:left}
+th{background:var(--lt);font-size:13px}
+td input{border:0;padding:6px;background:transparent}
+td.am,.tt td{text-align:right;font-weight:600;white-space:nowrap}
+.tt{background:var(--lt)}
+.ad{margin-top:6px;border:1px dashed var(--bd);background:none;border-radius:6px;padding:6px 10px}
+#sum table{min-width:480px}#sum td:not(:first-child){text-align:right}
+.ev{background:color-mix(in srgb,var(--c) 14%,var(--bg));border:2px solid var(--c);border-radius:12px;padding:2px 12px 12px;margin:12px 0}
+.ev small{font-weight:400}
+.pc{border:1px solid var(--bd);border-radius:12px;padding:12px;margin:10px 0}.pc.cur{border:2px solid var(--green)}
+.pc h3{margin:0}.pc .bt{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.top{display:flex;gap:8px;margin:10px 0}
+.mo{position:fixed;inset:0;background:#000a;z-index:20;display:flex;align-items:center;justify-content:center;padding:16px}
+.mo[hidden],#ts[hidden],#im[hidden]{display:none}
+.bkc{background:var(--bg);padding:16px;border-radius:12px;max-width:560px;width:100%;max-height:90%;overflow:auto}
+.bkc textarea{min-height:140px;field-sizing:fixed}
+#ts{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;z-index:30;max-width:90%}
+details{border:1px solid var(--bd);border-radius:10px;margin:8px 0;padding:0 12px}
+summary{cursor:pointer;font-weight:700;padding:10px 0}
+details[open] summary{border-bottom:1px solid var(--bd);margin-bottom:8px}
+.man p,.man li{margin:6px 0}.man ul,.man ol{padding-left:20px}.man table{min-width:0;font-size:13px;margin:8px 0}
+.man td{padding:5px}
+.bkc textarea#st{min-height:220px}
+@media (max-width:480px){.hd svg{display:none}.hd button{padding:8px 10px}}
+@media print{
+.tabs,.noprint,.hd button,.mo,#ts,.hd svg{display:none!important}
+.panel,.tri{display:block!important}.panel{break-after:page}.panel.noprint{display:none!important}
+:root{--bg:#fff;--tx:#000;--inp:#fff}body{background:#fff;color:#000}
+input,textarea{border:0!important;border-bottom:1px solid #999!important;background:none!important;color:#000!important;border-radius:0}
+.hd,.ev,h2,.mh,th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header class="hd"><div><h1><input id="yr" data-k="year" aria-label="Year"> ANNUAL PLAN</h1><p>Plan Today… Achieve Tomorrow</p><p id="cn" style="font-style:normal;font-weight:700"></p></div>
+<div class="hr"><svg width="64" height="40" viewBox="0 0 64 40" aria-hidden="true"><circle cx="16" cy="20" r="14" fill="#fff"/><circle cx="16" cy="20" r="9" fill="#d93f3f"/><circle cx="16" cy="20" r="4" fill="#fff"/><rect x="38" y="24" width="6" height="12" fill="#6aa8f0"/><rect x="47" y="16" width="6" height="20" fill="#6aa8f0"/><rect x="56" y="6" width="6" height="30" fill="#6aa8f0"/></svg><button id="upb">Update</button><button id="bkb">Backup</button></div></header>
+<nav class="tabs" id="tabs"></nav>
+<main id="main"></main>
+<div id="bk" class="mo" hidden><div class="bkc"><h3>Backup and restore</h3>
+<p class="hint">All your plans save automatically in this browser. To keep a copy or move to another device, copy the text below and store it. To restore, paste a saved copy and tap Restore.</p>
+<textarea id="bt" aria-label="Backup text"></textarea>
+<p class="row"><button class="b" id="rs">Restore</button><button class="b" id="cl">Clear everything</button></p>
+<p class="hint" id="bm"></p><button class="b" id="x">Close</button></div></div>
+<div id="sh" class="mo" hidden><div class="bkc"><h3 id="sht">Share this plan</h3>
+<p class="hint" id="shh"></p>
+<textarea id="st" readonly aria-label="Plan text"></textarea>
+<p class="row"><button class="b" id="cp">Copy</button><button class="b" id="sa">Share via apps</button><button class="b" id="sv">Save text file</button></p>
+<p class="hint" id="sm"></p><button class="b" id="sx">Close</button></div></div>
+<div id="up" class="mo" hidden><div class="bkc"><h3>Update the app</h3>
+<p class="hint" id="upv"></p><p class="hint" id="upm">Tap the button to check for a newer version. Your plans stay on your phone.</p>
+<p class="row"><button class="b" id="upc">Check for update</button><button class="b" id="upr" hidden>Reload anyway</button></p>
+<button class="b" id="upx">Close</button></div></div>
+<div id="ts" hidden></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const MO=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const TR=[['Trimester 1','January – April'],['Trimester 2','May – August'],['Trimester 3','September – December']];
+const KN=[['bp','Budgeted Expenditure','Supplier',''],['ba','Actual Expenditure','Supplier','g'],['ip','Expected Income','Market',''],['ia','Actual Income','Market','g']];
+const er=()=>({i:'',q:'',u:'',s:''}),rows=()=>Array.from({length:10},er);
+const mk=()=>({year:'2027',plan:{spec:['','','']},sch:MO.map(()=>({w:['','','',''],d:[false,false,false,false],t:''})),tri:TR.map(()=>({bp:rows(),ba:rows(),ip:rows(),ia:rows()})),ev:{}});
+const iso=v=>/^\d{4}-\d{2}-\d{2}$/.test(v||'')?v.slice(8)+'/'+v.slice(5,7)+'/'+v.slice(0,4):v;
+const fd=v=>{const g=String(v).replace(/\D/g,'').slice(0,8);return g.slice(0,2)+(g.length>2?'/'+g.slice(2,4):'')+(g.length>4?'/'+g.slice(4):'')};
+const norm=d=>{d=Object.assign(mk(),d);d.plan=Object.assign(mk().plan,d.plan);d.plan.date=iso(d.plan.date);d.plan.sd=iso(d.plan.sd);d.ev=d.ev||{};d.ev.sd=iso(d.ev.sd);d.tri.forEach(t=>KN.forEach(([k])=>{while(t[k].length<10)t[k].push(er())}));return d};
+let DB=load(),S,cur=0,ct=0,tm,tt,armed,DL=null;
+function load(){try{let v=localStorage.getItem('annualPlans');if(v){v=JSON.parse(v);v.list=v.list.map(p=>({id:p.id,d:norm(p.d)}));if(v.list.length)return v}v=localStorage.getItem('annualPlan');if(v)return{cur:'a',list:[{id:'a',d:norm(JSON.parse(v))}]}}catch(e){}return{cur:'a',list:[{id:'a',d:mk()}]}}
+const sel=id=>{const p=DB.list.find(x=>x.id==id)||DB.list[0];DB.cur=p.id;S=p.d};sel(DB.cur);
+const flush=()=>{try{localStorage.setItem('annualPlans',JSON.stringify(DB))}catch(e){}};
+const save=()=>{clearTimeout(tm);tm=setTimeout(flush,300)};
+const newId=()=>'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+const toast=m=>{const t=$('#ts');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,4500)};
+const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+const pget=p=>p.split('.').reduce((o,k)=>o&&o[k],S);
+const pset=(p,v)=>{const a=p.split('.'),l=a.pop();a.reduce((o,k)=>o[k],S)[l]=v};
+const f=(p,t='text',ph='')=>t=='dt'?`<input data-k="${p}" data-dt="1" inputmode="numeric" maxlength="10" value="${esc(pget(p))}" placeholder="DD/MM/YYYY">`:`<input data-k="${p}" type="${t}" ${t=='number'?'inputmode="decimal" step="any"':''} value="${esc(pget(p))}" placeholder="${ph}">`;
+const ta=p=>`<textarea data-k="${p}">${esc(pget(p))}</textarea>`;
+const n=v=>Math.round(v).toLocaleString('en-US');
+const radios=(p,name,vals)=>vals.map(x=>`<label class="r"><input type="radio" name="${name}" data-k="${p}" value="${x}" ${pget(p)==x?'checked':''}> ${x}</label>`).join('');
+const sumK=(d,t,k)=>d.tri[t][k].reduce((a,r)=>a+(+r.q||0)*(+r.u||0),0);
+const wk=(d,t)=>{let p=0,q=0;for(let m=4*t;m<4*t+4;m++)d.sch[m].w.forEach((w,j)=>{if(w.trim()){p++;if(d.sch[m].d[j])q++}});return[q,p]};
+const pcOf=a=>a[1]?Math.round(100*a[0]/a[1]):0;
+const allWk=d=>[0,1,2].map(t=>wk(d,t)).reduce((a,x)=>[a[0]+x[0],a[1]+x[1]],[0,0]);
+const tots=d=>[0,1,2].map(t=>{const o={};KN.forEach(([k])=>o[k]=sumK(d,t,k));return o});
+const yrT=T=>{const o={};KN.forEach(([k])=>o[k]=T.reduce((a,x)=>a+x[k],0));return o};
+const SR=[['Budgeted expenditure',o=>o.bp],['Actual expenditure',o=>o.ba],['Budget − actual',o=>o.bp-o.ba],['Expected income',o=>o.ip],['Actual income',o=>o.ia],['Actual − expected income',o=>o.ia-o.ip],['Planned net (expected income − budget)',o=>o.ip-o.bp],['Actual net (income − expenditure)',o=>o.ia-o.ba]];
+
+const dec=s=>norm(JSON.parse(decodeURIComponent(escape(atob(s.trim())))));
+function P0(){return `<section class="panel noprint"><h2>My plans</h2><p class="hint">Each plan is saved separately. Open one to edit it.</p><div class="top"><button class="b" data-new="1">+ New plan</button><button class="b" data-imp="1">Import a plan</button></div>
+<div id="im" hidden><label>Paste the plan text you received<textarea id="it"></textarea></label><p class="hint">Text from Share or Export works. Older plan codes also work.</p><p><button class="b" id="ib">Import</button></p><p class="hint" id="imm"></p></div><div id="pl"></div></section>`}
+function buildList(){$('#pl').innerHTML=DB.list.map(p=>{const d=p.d,pc=pcOf(allWk(d));return `<div class="pc${p.id==DB.cur?' cur':''}"><h3>${esc(d.plan.name||'Untitled plan')} (${esc(d.year)})</h3><div class="hint">${esc(d.plan.owner||'No owner yet')}, ${esc(d.plan.type||'type not set')}, ${pc}% of planned weeks done</div><div class="pb"><i style="width:${pc}%"></i></div><div class="bt"><button class="b" data-o="${p.id}">Open</button><button class="b" data-sh="${p.id}">Share</button><button class="b" data-ex="${p.id}">Export</button><button class="b" data-pdf="${p.id}">PDF</button><button class="b" data-dup="${p.id}">Duplicate</button><button class="b" data-del="${p.id}">${armed==p.id?'Tap again to delete':'Delete'}</button></div></div>`}).join('')}
+function P1(){const p='plan.';return `<section class="panel"><h2>A. Plan identification</h2>
+<label>1. Name of plan owner${f(p+'owner')}</label>
+<label>2. Date of planning (Day/Month/Year)${f(p+'date','dt')}</label>
+<label>3. Name of plan${f(p+'name')}</label>
+<label>4. Type of plan</label>${radios(p+'type','ty',['Single','Complementary','Mixed','Complex'])}
+<label>5. Reason for choosing this plan${ta(p+'reason')}</label>
+<label>6. Strategy for the choice${ta(p+'strategy')}</label>
+<h2>B. Objectives</h2>
+<label>7. General objective (annual target)${ta(p+'general')}</label>
+<h3>8. Specific objectives (one per trimester)</h3>
+${TR.map((t,i)=>`<label>${t[0]}: ${t[1]}${ta(p+'spec.'+i)}</label>`).join('')}
+<h2>Plan owner’s declaration</h2><p class="dec">I commit to implement this plan with dedication, good management and regular review.</p>
+<div class="row"><label>Signature${f(p+'sig')}</label><label>Date (DD/MM/YYYY)${f(p+'sd','dt')}</label></div></section>`}
+function P2(){return `<section class="panel"><h2>Structured plan</h2><p class="hint">Write what you plan for each week. Tick a week when it is done and your progress updates.</p>`+
+TR.map((t,i)=>`<h3>${t[0]}: ${t[1]}</h3><p class="so" id="so${i}"></p><div class="pb"><i id="pb${i}"></i></div><small id="pp${i}"></small>`+
+[0,1,2,3].map(x=>{const m=i*4+x;return `<div class="mc"><b>${MO[m]}</b>`+[0,1,2,3].map(j=>`<label class="wk"><input type="checkbox" data-k="sch.${m}.d.${j}" ${S.sch[m].d[j]?'checked':''}><span>W${j+1}</span>${f(`sch.${m}.w.${j}`,'text','Planned activity')}</label>`).join('')+`<label>Month target${f(`sch.${m}.t`)}</label></div>`}).join('')).join('')+`</section>`}
+function tbl(t,[k,ti,lc,c]){return `<div class="mt ${c}"><div class="mh">${ti}</div><div class="sc"><table><tr><th>S/N<th>Item<th>Qty<th>Unit price<th>Amount<th>${lc}</tr>`+
+S.tri[t][k].map((r,i)=>{const b=`tri.${t}.${k}.${i}.`;return `<tr><td>${i+1}<td>${f(b+'i')}<td>${f(b+'q','number')}<td>${f(b+'u','number')}<td class="am" id="a-${t}-${k}-${i}"><td>${f(b+'s')}</tr>`}).join('')+
+`<tr class="tt"><td colspan="4">TOTAL<td id="tt-${t}-${k}"><td></tr></table></div><button class="ad noprint" data-add="${t}.${k}">+ Add row</button></div>`}
+function P3(){return `<section class="panel"><h2>Budget and income</h2><p class="hint">Amount is quantity × unit price. Fill the planned tables first, then record actual figures as the year goes.</p><div class="sel noprint">${TR.map((t,i)=>`<button class="tab" data-t="${i}">${t[0]}</button>`).join('')}</div><div id="money"></div></section>`}
+function buildMoney(){$('#money').innerHTML=TR.map((t,i)=>`<div class="tri${i==ct?' on':''}"><h3>${t[0]}: ${t[1]}</h3>${KN.map(k=>tbl(i,k)).join('')}</div>`).join('');selT()}
+const selT=()=>{$$('[data-t]').forEach(b=>b.classList.toggle('on',+b.dataset.t==ct));$$('.tri').forEach((x,i)=>x.classList.toggle('on',i==ct))};
+function P4(){return `<section class="panel"><h2>Full-year summary</h2><p class="hint">Calculated from your tables and ticked weeks. Positive differences mean under budget or above plan.</p><div class="sc" id="sum"></div><p class="noprint"><button class="b" data-sh="cur">Share</button> <button class="b" data-ex="cur">Export</button> <button class="b" data-pdf="cur">Download PDF</button></p></section>`}
+const EV=[['ach','A. Achievements','What was successfully accomplished?','#2e9b6b'],['fail','B. Failures','What was not achieved?','#e0735a'],['chal','C. Challenges','What hindered progress?','#8466c9'],['les','D. Lessons learned','What knowledge or experience was gained?','#2e9b6b'],['com','E. Comments','General remarks on the year’s performance.','#3f8ad6'],['rec','F. Recommendations','What improvements are needed for next year?','#e0993a'],['ack','G. Acknowledgements','Who or what contributed to the success?','#8466c9']];
+function P5(){return `<section class="panel"><h2>Annual plan evaluation</h2><p class="hint">Reflect… Learn… Improve</p>`+EV.map(e=>`<label class="ev" style="--c:${e[3]}">${e[1]}<br><small>${e[2]}</small>${ta('ev.'+e[0])}</label>`).join('')+
+`<div class="ev" style="--c:#2e9b6b"><label>H. Conclusion: overall assessment of the plan</label>${radios('ev.cn','cn',['Achieved','Partially achieved','Not achieved'])}<label>Explain${ta('ev.ex')}</label></div>
+<div class="row"><label>Plan owner’s signature${f('ev.sig')}</label><label>Date (DD/MM/YYYY)${f('ev.sd','dt')}</label></div></section>`}
+function P6(){return `<section class="panel noprint man"><h2>User manual</h2>
+<p class="hint">Plan Today… Achieve Tomorrow. Adapted from the 2027 Annual Plan User Manual for this app. Tap a heading to open it.</p>
+<details open><summary>1. Welcome and the planning cycle</summary>
+<p>This app is your planning booklet on your phone. It covers January to December in three four-month trimesters and keeps your plan, weekly schedule, budget, income, progress and evaluation in one place.</p>
+<table><tr><th>Trimester<th>Period</tr><tr><td>Trimester 1<td>January – April</tr><tr><td>Trimester 2<td>May – August</tr><tr><td>Trimester 3<td>September – December</tr></table>
+<p>The yearly cycle: <b>Plan</b> (priorities, objectives, activities), <b>Budget</b> (expenditure and expected income), <b>Implement</b>, <b>Monitor</b> (compare plan with actual), <b>Evaluate</b>, then <b>Improve</b> by using the lessons next year.</p>
+<p>A plan is not a wish list. It is a commitment supported by activities, resources, timelines and measurable results.</p></details>
+<details><summary>2. Plans tab: your list of plans</summary>
+<ul><li><b>+ New plan</b> starts a blank plan. <b>Open</b> edits a plan.</li>
+<li><b>Duplicate</b> copies a plan, for example to start next year. <b>Delete</b> needs two taps, so you cannot delete by accident.</li>
+<li><b>Share</b>, <b>Export</b>, <b>PDF</b> and <b>Import a plan</b> are explained in section 9.</li>
+<li>Each card shows progress: weeks you ticked as done, out of weeks you wrote.</li>
+<li>Everything saves automatically on your phone. The year at the top of the page can be changed.</li></ul></details>
+<details><summary>3. Plan tab: identification and objectives</summary>
+<p>Complete this tab first, before the schedule and money tables.</p>
+<ol><li><b>Plan owner:</b> the person, group or organisation responsible.</li>
+<li><b>Date of planning:</b> type day, month and year (DD/MM/YYYY). Use the day you prepare the plan.</li>
+<li><b>Name of plan:</b> a descriptive title, such as Poultry Farming Business Plan.</li>
+<li><b>Type of plan:</b> choose the best fit (table below).</li>
+<li><b>Reason:</b> the need, opportunity, problem or ambition behind the plan. Ask: what problem am I solving?</li>
+<li><b>Strategy:</b> your general approach. It is broader than a list of activities, for example: begin with low-cost activities that fund the next stage.</li>
+<li><b>General objective:</b> the broad result you want by December.</li>
+<li><b>Specific objectives:</b> three progressive targets, one per trimester, in a logical sequence. Do not invent three unrelated ones to fill the boxes.</li></ol>
+<table><tr><th>Type<th>Meaning<th>Example</tr>
+<tr><td>Single<td>One major activity<td>Starting a poultry farm</tr>
+<tr><td>Complementary<td>Activities support each other<td>Crops that feed livestock</tr>
+<tr><td>Mixed<td>Independent activities in one plan<td>Education, savings, fitness</tr>
+<tr><td>Complex<td>Many connected activities and stages<td>A diversified farm enterprise</tr></table>
+<p>The declaration is a commitment to implement the plan with dedication and regular review. Read your plan, confirm it is realistic, then sign and date it.</p></details>
+<details><summary>4. Schedule tab: weekly plan and progress</summary>
+<ul><li>Each month has four weeks. Write what you will do each week and a <b>month target</b>.</li>
+<li>Weekly tasks should lead to the month target, month targets to the trimester objective, and trimester objectives to the annual objective. The booklet's double-week, double-month and annual columns are covered in this app by your month targets and trimester objectives.</li>
+<li>Tick a week only when it is really done. The bar shows weeks ticked out of weeks written.</li></ul>
+<p>Before writing an activity, answer six questions:</p>
+<table><tr><th>Question<th>It establishes</tr><tr><td>What?<td>The activity</tr><tr><td>Why?<td>How it helps the objective</tr><tr><td>When?<td>The period</tr><tr><td>Where?<td>The location</tr><tr><td>How?<td>The method</tr><tr><td>With what?<td>Money, materials, people, equipment</tr></table>
+<p><b>Be specific.</b> Instead of "Work on the business", write "Buy 50 improved layer chicks in February and prepare the brooding area before delivery."</p></details>
+<details><summary>5. Budget and income tab</summary>
+<p>Choose a trimester button. Each trimester has four tables: <b>Budgeted expenditure</b>, <b>Actual expenditure</b>, <b>Expected income</b> and <b>Actual income</b>. Use <b>+ Add row</b> if ten rows are not enough.</p>
+<ul><li><b>Amount = Quantity × Unit price.</b> The app calculates it and the totals for you.</li>
+<li>Budget <b>before</b> you spend. Get quotations and use realistic market prices.</li>
+<li>Never change the original budget after spending. Record what you actually spent in Actual expenditure. Example: budgeted UGX 250,000, actual UGX 275,000, so you spent 25,000 more than planned.</li>
+<li>Record actual income only when money is received. If customers buy on credit, keep a separate record of what they owe you.</li>
+<li><b>Income is not profit.</b> Net profit = total revenue − total expenses.</li></ul></details>
+<details><summary>6. Summary tab</summary>
+<p>It adds the three trimesters for you.</p>
+<ul><li><b>Budget − actual:</b> positive means you spent less than budgeted; negative means you overspent.</li>
+<li><b>Actual − expected income:</b> positive means more income than expected.</li>
+<li><b>Planned net</b> and <b>Actual net</b> compare income with expenditure.</li>
+<li><b>Weeks done</b> shows how many planned weeks you ticked.</li></ul>
+<p>It answers four questions: how much did I plan to spend, how much did I spend, how much income did I expect, and how much did I receive. The year's surplus is a simple measure, not final profit. Taxes, depreciation and unpaid bills may also matter.</p></details>
+<details><summary>7. Tracking your progress</summary>
+<table><tr><th>How often<th>Review</tr><tr><td>Weekly<td>Tick completed activities</tr><tr><td>Monthly<td>Check the month target and challenges</tr><tr><td>Every 2 months<td>Review results and resources</tr><tr><td>Every 4 months<td>Trimester assessment</tr><tr><td>Yearly<td>Compare the year with the original plan</tr></table>
+<p>For numbers, use <b>Progress % = actual ÷ target × 100</b>. Example: you planned to save UGX 1,000,000 and saved 750,000, so progress is 75%. For other work use words such as Not started, In progress, Completed, Delayed or Partially achieved. You can write results in the month target box, for example: Saved 750,000 of 1,000,000.</p>
+<p><b>When progress is poor:</b> (1) what should have happened, (2) what actually happened, (3) why, (4) can it be corrected, (5) adjust the strategy, (6) set a new realistic timeline, (7) monitor the correction. Do not abandon a plan because one activity failed, and do not repeat an approach that clearly failed.</p></details>
+<details><summary>8. Evaluation tab (end of December)</summary>
+<ul><li><b>A. Achievements:</b> what was actually accomplished.</li><li><b>B. Failures:</b> what was not achieved. Be honest.</li><li><b>C. Challenges:</b> what hindered progress, such as capital, prices, markets, illness or suppliers.</li><li><b>D. Lessons learned:</b> knowledge gained.</li><li><b>E. Comments:</b> general remarks on the year.</li><li><b>F. Recommendations:</b> practical improvements for next year.</li><li><b>G. Acknowledgements:</b> who or what helped.</li><li><b>H. Conclusion:</b> choose Achieved, Partially achieved or Not achieved and explain.</li></ul>
+<p><b>Achieved:</b> the overall annual objective was reached. <b>Partially achieved:</b> important targets were reached but not the whole objective. <b>Not achieved:</b> the objective was not reached. Use evidence from your schedule, ticks and money tables, not feelings. Building a shop is not the same as running a profitable one.</p></details>
+<details><summary>9. Share, Export, Import, PDF and Backup</summary>
+<ul><li><b>Share:</b> shows your plan as readable text. Copy it or send it through WhatsApp or another app.</li>
+<li><b>Export:</b> the same text. Tap <b>Save text file</b> to keep it in your Downloads, or copy it into Notes.</li>
+<li><b>Import a plan:</b> on the Plans tab, paste text from Share or Export and tap Import. It is added as a new plan. Older plan codes also work. The text uses simple lines such as <i>Plan owner: …</i>, <i>W1: …</i> and <i>Item | Qty | Unit price | Supplier</i>, so you can edit it before importing.</li>
+<li><b>PDF:</b> on a plan card or the Summary tab. It saves a booklet to your Downloads: plan, three trimester pages, summary and evaluation. Open it from your phone's Files app to print or send.</li>
+<li><b>Update (top right):</b> checks for a newer version of the app and installs it. Your plans are kept. Use it whenever the app looks old.</li>
+<li><b>Backup (top right):</b> copies all your plans as text. Save it every few weeks. <b>Restore</b> brings everything back on a new phone.</li>
+<li>Your plans are stored on this phone only. Clearing the browser data would erase them, so keep a backup.</li></ul></details>
+<details><summary>10. Rules, records and common mistakes</summary>
+<ol><li>One plan, one direction: every activity serves the general objective.</li><li>Plan within your resources.</li><li>Start with activities that later targets depend on.</li><li>Be realistic with money.</li><li>Keep planned and actual figures apart.</li><li>Note the reason when something changes.</li><li>Monitor all year, not only in December.</li><li>Learn from failures.</li><li>The plan owner is accountable for reviewing the plan.</li><li>Evaluate with evidence.</li></ol>
+<p>Keep supporting records: receipts and invoices, a cashbook, sales and savings records, supplier quotations, contracts and activity reports.</p>
+<table><tr><th>Mistake<th>Better practice</tr>
+<tr><td>Vague objectives<td>Use clear, measurable targets</tr>
+<tr><td>Too many activities<td>Prioritise by time and resources</tr>
+<tr><td>Expected income recorded as actual<td>Record only money received</tr>
+<tr><td>Changing the budget after spending<td>Keep the budget; record actual separately</tr>
+<tr><td>Tracking only in December<td>Tick weeks as you go</tr>
+<tr><td>Confusing income with profit<td>Subtract expenses from revenue</tr></table></details>
+<details><summary>11. Where to do what</summary>
+<table><tr><th>Booklet page<th>In this app</tr>
+<tr><td>1–2 Identification, objectives, declaration<td>1 Plan</tr>
+<tr><td>3 Full-year plan<td>2 Schedule (all 12 months)</tr>
+<tr><td>4, 7, 10 Trimester plan and tracking<td>2 Schedule (tick weeks)</tr>
+<tr><td>5, 8, 11 Budgeted and actual expenditure<td>3 Budget and income</tr>
+<tr><td>6, 9, 12 Expected and actual income<td>3 Budget and income</tr>
+<tr><td>13–14 Full-year money summary<td>4 Summary</tr>
+<tr><td>15 Annual progress<td>4 Summary (weeks done)</tr>
+<tr><td>16 Evaluation<td>5 Evaluation</tr></table>
+<p>An annual plan is a management commitment, not a document to store away. Planning gives direction, budgeting gives financial guidance, implementation turns intention into action, monitoring keeps you on track, and evaluation gives lessons for next year.</p></details>
+</section>
+`}
+const FL=[['Plan owner','plan.owner'],['Date of planning','plan.date'],['Name of plan','plan.name'],['Type of plan','plan.type'],['Reason for choosing this plan','plan.reason'],['Strategy for the choice','plan.strategy'],['General objective','plan.general'],['Signature','plan.sig'],['Signature date','plan.sd']];
+const EL=EV.map(e=>[e[1].slice(3),'ev.'+e[0]]).concat([['Conclusion','ev.cn'],['Explanation','ev.ex'],['Evaluation signature','ev.sig'],['Evaluation date','ev.sd']]);
+const KT=['Budgeted expenditure','Actual expenditure','Expected income','Actual income'];
+const L1=v=>String(v==null?'':v).replace(/\s*\n\s*/g,' ').trim();
+const fname=d=>(String(d.plan.name||'annual-plan').replace(/[^\w-]+/g,'_').slice(0,40)||'annual-plan')+'_'+d.year;
+function toText(d){
+ const g=(p)=>L1(p.split('.').reduce((o,k)=>o&&o[k],d));
+ const o=['Annual Plan Planner export. To open it: Plans, Import a plan, paste this whole text.','','ANNUAL PLAN '+d.year];
+ FL.forEach(([l,p])=>o.push(l+': '+g(p)));
+ TR.forEach((t,i)=>o.push(`Specific objective, ${t[0]} (${t[1]}): `+L1(d.plan.spec[i])));
+ o.push('','WEEKLY SCHEDULE (an [x] after a week means it is done)');
+ MO.forEach((m,i)=>{o.push('',m);d.sch[i].w.forEach((w,j)=>o.push(`W${j+1}: ${L1(w)}${d.sch[i].d[j]?' [x]':''}`));o.push('Month target: '+L1(d.sch[i].t))});
+ o.push('','BUDGET AND INCOME (Item | Qty | Unit price | Supplier or market)');
+ TR.forEach((t,i)=>KN.forEach(([k],x)=>{const rs=d.tri[i][k].filter(r=>r.i||r.q||r.u||r.s);o.push('',`Trimester ${i+1} - ${KT[x]}`);rs.forEach(r=>o.push([L1(r.i),r.q,r.u,L1(r.s)].join(' | ')));o.push('TOTAL: '+n(sumK(d,i,k)))}));
+ o.push('','EVALUATION');EL.forEach(([l,p])=>o.push(l+': '+g(p)));
+ return o.join('\n')}
+function fromText(s){
+ const d=mk();d.tri.forEach(t=>KN.forEach(([k])=>t[k]=[]));
+ let sec='',m=-1,ti=0,kk='',ok=0,x;const MN=MO.map(z=>z.toLowerCase());
+ const set=(p,v)=>{const a=p.split('.'),l=a.pop();a.reduce((o,k)=>o[k],d)[l]=v;ok++};
+ s.split(/\r?\n/).forEach(raw=>{const l=raw.trim();if(!l)return;
+  if(x=l.match(/^ANNUAL PLAN\s+(\d{4})/)){d.year=x[1];sec='';return}
+  if(/^WEEKLY SCHEDULE/.test(l)){sec='s';return}
+  if(/^BUDGET AND INCOME/.test(l)){sec='b';return}
+  if(/^EVALUATION\s*$/.test(l)){sec='e';return}
+  if(sec=='s'){
+   const mi=MN.indexOf(l.toLowerCase());if(mi>=0){m=mi;return}
+   if(m<0)return;
+   if(x=l.match(/^W([1-4]):\s*(.*)$/)){const j=x[1]-1,v=x[2],dn=/\s*\[x\]\s*$/i.test(v);d.sch[m].w[j]=v.replace(/\s*\[x\]\s*$/i,'');d.sch[m].d[j]=dn;ok++;return}
+   if(x=l.match(/^Month target:\s*(.*)$/i))d.sch[m].t=x[1];
+   return}
+  if(sec=='b'){
+   if(x=l.match(/^Trimester\s+([1-3])\s*[-–]\s*(.+)$/i)){ti=x[1]-1;const q=KT.findIndex(z=>z.toLowerCase()==x[2].trim().toLowerCase());kk=q<0?'':['bp','ba','ip','ia'][q];return}
+   if(!kk||/^TOTAL/i.test(l)||/^Item\s*\|/i.test(l))return;
+   const c=l.split('|').map(z=>z.trim());if(c.length>=2){d.tri[ti][kk].push({i:c[0],q:c[1]||'',u:c[2]||'',s:c[3]||''});ok++}
+   return}
+  const i=l.indexOf(':');if(i<1)return;const lab=l.slice(0,i).trim().toLowerCase(),v=l.slice(i+1).trim();
+  if(x=lab.match(/^specific objective,\s*trimester\s*([1-3])/)){set('plan.spec.'+(x[1]-1),v);return}
+  const f1=(sec=='e'?EL:FL).find(z=>z[0].toLowerCase()==lab);if(f1)set(f1[1],v)});
+ if(ok<3)throw new Error('no plan');
+ return norm(d)}
+
+function calc(){
+ $('#cn').textContent=S.plan.name||'Untitled plan';
+ [0,1,2].forEach(t=>KN.forEach(([k])=>{S.tri[t][k].forEach((r,i)=>{const a=(+r.q||0)*(+r.u||0),el=$(`#a-${t}-${k}-${i}`);if(el)el.textContent=a?n(a):''});const e=$(`#tt-${t}-${k}`);if(e)e.textContent=n(sumK(S,t,k))}));
+ [0,1,2].forEach(t=>{const a=wk(S,t),pc=pcOf(a),b=$('#pb'+t);if(b){b.style.width=pc+'%';$('#pp'+t).textContent=`${a[0]} of ${a[1]} planned weeks done (${pc}%)`;$('#so'+t).textContent=S.plan.spec[t]||'Set this trimester’s objective in the Plan tab.'}});
+ const sm=$('#sum');if(!sm)return;const T=tots(S),Y=yrT(T),pcs=a=>a[1]?`${a[0]}/${a[1]} (${pcOf(a)}%)`:'–';
+ sm.innerHTML=`<table><tr><th>UGX<th>Trim. 1<th>Trim. 2<th>Trim. 3<th>Year</tr>`+SR.map(([l,fn])=>`<tr><td>${l}`+T.map(o=>`<td>${n(fn(o))}`).join('')+`<td><b>${n(fn(Y))}</b></tr>`).join('')+`<tr><td>Weeks done`+[0,1,2].map(t=>`<td>${pcs(wk(S,t))}`).join('')+`<td><b>${pcs(allWk(S))}</b></tr></table>`}
+function setTab(i){cur=i;$$('.panel').forEach((p,j)=>p.classList.toggle('on',j==i));$$('#tabs [data-p]').forEach(b=>b.classList.toggle('on',+b.dataset.p==i));scrollTo(0,0)}
+function render(){
+ $('#tabs').innerHTML=['Plans','1 Plan','2 Schedule','3 Budget and income','4 Summary','5 Evaluation','Manual'].map((t,i)=>`<button class="tab" data-p="${i}">${t}</button>`).join('');
+ $('#main').innerHTML=P0()+P1()+P2()+P3()+P4()+P5()+P6();$('#yr').value=S.year;
+ buildList();buildMoney();setTab(cur);calc()}
+const HW=[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584];
+function pdfBuild(d){
+ const PW=595,PH=842,M=30,LH=11.5,FS=9;
+ const NAVY=[20,50,110],GREEN=[30,110,80],GOLD=[240,180,30],LB=[220,232,250],GR=[150,170,215];
+ const A=v=>String(v==null?'':v).replace(/[–—−]/g,'-').replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/…/g,'...').replace(/[^\x20-\x7e\xa0-\xff\n]/g,'?');
+ const tw=(v,sz,b)=>{let w=0;for(let i=0;i<v.length;i++){const k=v.charCodeAt(i);w+=(k>=32&&k<=126?HW[k-32]:556)}return w*sz/1000*(b?1.07:1)};
+ const wrap=(v,w,sz,b)=>{const out=[];String(v).split('\n').forEach(par=>{let ln='';par.split(' ').forEach(wd=>{while(tw(wd,sz,b)>w){let i=wd.length;while(i>1&&tw(wd.slice(0,i),sz,b)>w)i--;if(ln){out.push(ln);ln=''}out.push(wd.slice(0,i));wd=wd.slice(i)}const t=ln?ln+' '+wd:wd;if(ln&&tw(t,sz,b)>w){out.push(ln);ln=wd}else ln=t});out.push(ln)});return out};
+ const pages=[];let c=null;
+ const newPage=()=>{c=[];pages.push(c)};
+ const col=a=>a.map(v=>(v/255).toFixed(3)).join(' ');
+ const q=v=>v.replace(/[\\()]/g,m=>'\\'+m);
+ const rect=(x,y,w,h,f,s)=>c.push((f?col(f)+' rg ':'')+(s?col(s)+' RG 0.5 w ':'')+x.toFixed(1)+' '+(PH-y-h).toFixed(1)+' '+w.toFixed(1)+' '+h.toFixed(1)+' re '+(f&&s?'B':f?'f':'S'));
+ const text=(v,x,y,sz,b,f)=>c.push(col(f||[0,0,0])+' rg BT /F'+(b?2:1)+' '+sz+' Tf '+x.toFixed(1)+' '+(PH-y).toFixed(1)+' Td ('+q(A(v))+') Tj ET');
+ const bar=(t,sb)=>{newPage();rect(0,0,PW,62,NAVY);rect(0,62,PW,4,GOLD);t=A(t);sb=A(sb);text(t,(PW-tw(t,18,1))/2,28,18,1,[255,255,255]);text(sb,(PW-tw(sb,10))/2,48,10,0,[235,240,255]);return 84};
+ const table=(y,widths,head,rows,color,opt)=>{opt=opt||{};const pad=4;
+  const bold=(hd,i)=>hd||(opt.b0&&i==0);
+  const rowH=(cells,hd)=>Math.max.apply(null,cells.map((t,i)=>wrap(A(t),widths[i]-2*pad,FS,bold(hd,i)).length))*LH+2*pad;
+  const drawRow=(cells,yy,h,hd)=>{let x=M;const sh=!hd&&opt.shade&&opt.shade(cells);cells.forEach((t,i)=>{rect(x,yy,widths[i],h,hd?color:(sh?LB:[255,255,255]),GR);wrap(A(t),widths[i]-2*pad,FS,bold(hd,i)).forEach((ln,k)=>text(ln,x+pad,yy+pad+FS+k*LH-1,FS,bold(hd,i),hd?[255,255,255]:[0,0,0]));x+=widths[i]})};
+  const hh=rowH(head,1);if(y+hh+30>PH-40){newPage();y=40}
+  drawRow(head,y,hh,1);y+=hh;
+  rows.forEach(r=>{const h=rowH(r,0);if(y+h>PH-40){newPage();y=40;drawRow(head,y,hh,1);y+=hh}drawRow(r,y,h,0);y+=h});
+  return y+14};
+ const p=d.plan,W2=[120,PW-2*M-120];
+ let y=bar(d.year+' ANNUAL DEVELOPMENT PLAN','Plan Today... Achieve Tomorrow');
+ y=table(y,W2,['Plan identification',''],[['Plan owner',p.owner],['Date of planning',p.date],['Name of plan',p.name],['Type of plan',p.type],['Reason for choosing this plan',p.reason],['Strategy for the choice',p.strategy]],NAVY,{b0:1});
+ y=table(y,W2,['Objectives',''],[['General objective (annual target)',p.general]].concat(TR.map((t,i)=>[t[0]+' ('+t[1]+')',p.spec[i]])),NAVY,{b0:1});
+ table(y,W2,["Plan owner's declaration",''],[['','I commit to implement this plan with dedication, good management and regular review.'],['Signature',p.sig],['Date',p.sd]],NAVY,{b0:1});
+ TR.forEach((t,i)=>{let y=bar(d.year+' ANNUAL PLAN',t[0].toUpperCase()+'  ('+t[1]+')');
+  y=table(y,[60,PW-2*M-170,110],['Month','Weekly plan ([x] = done)','Month target'],[0,1,2,3].map(x=>{const m=i*4+x,s=d.sch[m];return[MO[m],s.w.map((w,j)=>w?(s.d[j]?'[x] ':'[ ] ')+'W'+(j+1)+': '+w:'').filter(Boolean).join('\n'),s.t]}),NAVY,{b0:1});
+  KN.forEach(([k,ti,lc,c2])=>{const r=d.tri[i][k].filter(z=>z.i||z.q||z.u||z.s);while(r.length<3)r.push(er());
+   const b=r.map((z,j)=>{const a=(+z.q||0)*(+z.u||0);return[j+1,z.i,z.q,z.u,a?n(a):'',z.s]});b.push(['','TOTAL','','',n(sumK(d,i,k)),'']);
+   y=table(y,[28,PW-2*M-313,40,70,80,95],['S/N',ti,'Qty','Unit price','Amount',lc],b,c2?GREEN:NAVY,{shade:r=>r[1]=='TOTAL'})})});
+ y=bar(d.year+' ANNUAL PLAN','FULL-YEAR SUMMARY');
+ const T=tots(d),Z=allWk(d),pcs=a=>a[1]?a[0]+'/'+a[1]+' ('+pcOf(a)+'%)':'-';
+ table(y,[215,80,80,80,80],['UGX','Trim. 1','Trim. 2','Trim. 3','Year'],SR.map(([l,fn])=>[l].concat(T.map(o=>n(fn(o))),n(fn(yrT(T))))).concat([['Planned weeks done'].concat([0,1,2].map(t=>pcs(wk(d,t))),pcs(Z))]),NAVY,{b0:1});
+ y=bar(d.year+' ANNUAL PLAN EVALUATION','Reflect... Learn... Improve');
+ table(y,[130,PW-2*M-130],['Section',''],EV.map(e=>[e[1],d.ev[e[0]]]).concat([['H. Conclusion',[d.ev.cn,d.ev.ex].filter(Boolean).join(' - ')],['Signature and date',[d.ev.sig,d.ev.sd].filter(Boolean).join('   ')]]),NAVY,{b0:1});
+ pages.forEach((pg,i)=>{c=pg;text('Page '+(i+1)+' of '+pages.length,PW-M-55,PH-18,8,0,[110,110,110]);text((p.name||'Annual plan')+' '+d.year,M,PH-18,8,0,[110,110,110])});
+ const objs=[];const add=v=>{objs.push(v);return objs.length};
+ add('<< /Type /Catalog /Pages 2 0 R >>');add('');
+ add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');
+ add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+ const kids=[];
+ pages.forEach(pg=>{const v=pg.join('\n');const cid=add('<< /Length '+v.length+' >>\nstream\n'+v+'\nendstream');const pid=add('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+PW+' '+PH+'] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents '+cid+' 0 R >>');kids.push(pid+' 0 R')});
+ objs[1]='<< /Type /Pages /Kids ['+kids.join(' ')+'] /Count '+kids.length+' >>';
+ let out='%PDF-1.4\n';const off=[];objs.forEach((o,i)=>{off.push(out.length);out+=(i+1)+' 0 obj\n'+o+'\nendobj\n'});
+ const xr=out.length;out+='xref\n0 '+(objs.length+1)+'\n0000000000 65535 f \n'+off.map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size '+(objs.length+1)+' /Root 1 0 R >>\nstartxref\n'+xr+'\n%%EOF';
+ const u=new Uint8Array(out.length);for(let i=0;i<out.length;i++)u[i]=out.charCodeAt(i)&255;
+ return new Blob([u],{type:'application/pdf'})}
+
+document.addEventListener('input',e=>{const t=e.target,k=t.dataset.k;if(!k)return;if(t.dataset.dt)t.value=fd(t.value);pset(k,t.type=='checkbox'?t.checked:t.value);calc();save()});
+let cp_=null;
+async function saveFile(name,blob){try{if(DL){await DL.save({filename:name,data:blob});toast('Saved.');return}const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);toast('Saved. Check your Downloads folder.')}catch(e){toast(e&&e.code=='declined'?'Download cancelled.':'Could not save the file. Copy the text instead.')}}
+async function pdf(d){toast('Preparing PDF…');try{await saveFile(fname(d)+'.pdf',pdfBuild(d))}catch(e){toast('Could not make the PDF. Try Export and copy the text instead.')}}
+function openTxt(p,sh){cp_=p;$('#sht').textContent=sh?'Share this plan':'Export this plan';$('#shh').textContent=sh?'Send this text to someone, for example on WhatsApp. They open the planner, tap Import a plan and paste it.':'Save this plan as a text file, or copy the text and keep it in Notes. You can paste it back with Import a plan at any time.';$('#st').value=toText(p.d);$('#sm').textContent='';$('#sa').hidden=!sh||!navigator.share;$('#sv').hidden=sh;$('#sh').hidden=false}
+document.addEventListener('click',e=>{const d=e.target.dataset,P=id=>DB.list.find(x=>x.id==(id=='cur'?DB.cur:id));
+ if(d.p!=null)setTab(+d.p);
+ if(d.t!=null){ct=+d.t;selT()}
+ if(d.add){const[t,k]=d.add.split('.');S.tri[t][k].push(er());save();buildMoney();calc()}
+ if(d.new){const id=newId();DB.list.push({id,d:mk()});sel(id);flush();render();setTab(1)}
+ if(d.imp){$('#im').hidden=!$('#im').hidden}
+ if(d.o){sel(d.o);flush();render();setTab(1)}
+ if(d.dup){const p=P(d.dup),c=norm(JSON.parse(JSON.stringify(p.d)));c.plan.name=(c.plan.name||'Untitled plan')+' (copy)';const id=newId();DB.list.push({id,d:c});flush();buildList()}
+ if(d.del){if(armed==d.del){DB.list=DB.list.filter(x=>x.id!=d.del);if(!DB.list.length)DB.list.push({id:newId(),d:mk()});armed=null;sel(DB.cur);flush();render()}else{armed=d.del;buildList()}}else if(armed&&!e.target.closest('.bt')){armed=null;buildList()}
+ if(d.sh)openTxt(P(d.sh),true);
+ if(d.ex)openTxt(P(d.ex),false);
+ if(d.pdf)pdf(P(d.pdf).d)});
+$('#sx').onclick=()=>$('#sh').hidden=true;
+$('#cp').onclick=()=>{const t=$('#st').value,m=s=>$('#sm').textContent=s,fb=()=>{$('#st').select();m('Press and hold the selected text, then tap Copy.')};navigator.clipboard?navigator.clipboard.writeText(t).then(()=>m('Copied.'),fb):fb()};
+$('#sa').onclick=()=>{navigator.share({title:'Annual plan',text:$('#st').value}).catch(()=>{})};
+$('#sv').onclick=()=>saveFile(fname(cp_.d)+'.txt',new Blob([$('#st').value],{type:'text/plain'}));
+$('#main').addEventListener('click',e=>{if(e.target.id!='ib')return;const v=$('#it').value;let d;
+ try{d=fromText(v)}catch(x){try{const m=(v.match(/[A-Za-z0-9+\/=]{40,}/g)||[]).sort((a,b)=>b.length-a.length)[0];d=dec(m)}catch(y){$('#imm').textContent='That does not look like a plan. Paste the whole text you received.';return}}
+ const id=newId();DB.list.push({id,d});sel(id);flush();render();setTab(1);toast('Plan imported.')});
+
+const VER='2.1';
+async function freshStart(){flush();try{if(window.caches)for(const k of await caches.keys())await caches.delete(k);if(navigator.serviceWorker)for(const r of await navigator.serviceWorker.getRegistrations())await r.unregister()}catch(e){}location.replace(location.pathname+'?u='+Date.now())}
+$('#upb').onclick=()=>{$('#upv').textContent='Installed version: '+VER;$('#upm').textContent='Tap the button to check for a newer version. Your plans stay on your phone.';$('#upr').hidden=true;$('#up').hidden=false};
+$('#upx').onclick=()=>$('#up').hidden=true;
+$('#upr').onclick=()=>{$('#upm').textContent='Reloading…';freshStart()};
+$('#upc').onclick=async()=>{const m=t=>$('#upm').textContent=t;m('Checking…');
+ try{const r=await fetch(location.pathname+'?c='+Date.now(),{cache:'no-store'});const h=await r.text(),x=h.match(/const VER='([^']+)'/);
+  if(x&&x[1]!=VER){m('New version '+x[1]+' found. Updating…');setTimeout(freshStart,600)}
+  else{m('You already have the latest version ('+VER+'). If something still looks old, tap Reload anyway.');$('#upr').hidden=false}}
+ catch(e){m('Could not reach the internet. Connect and try again.')}};
+const bk=$('#bk');
+$('#bkb').onclick=()=>{$('#bt').value=JSON.stringify(DB);$('#bm').textContent='';$('#cl').textContent='Clear everything';bk.hidden=false};
+$('#x').onclick=()=>bk.hidden=true;
+$('#rs').onclick=()=>{try{const v=JSON.parse($('#bt').value);DB=v.list?{cur:v.cur,list:v.list.map(p=>({id:p.id,d:norm(p.d)}))}:{cur:'a',list:[{id:'a',d:norm(v)}]};if(!DB.list.length)throw 0;sel(DB.cur);flush();render();$('#bm').textContent='Restored.'}catch(e){$('#bm').textContent='That text is not a valid backup. Paste the full copy you saved.'}};
+$('#cl').onclick=()=>{if($('#cl').textContent=='Clear everything'){$('#cl').textContent='Tap again to erase all plans';return}DB={cur:'a',list:[{id:'a',d:mk()}]};sel('a');flush();render();$('#bt').value=JSON.stringify(DB);$('#cl').textContent='Clear everything';$('#bm').textContent='All data cleared.'};
+(async()=>{try{DL=await claude.use('downloads')}catch(e){}})();
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+render();
+</script>
+</body>
+</html>
